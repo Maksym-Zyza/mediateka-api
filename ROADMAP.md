@@ -1,0 +1,3 @@
+- todo: API documentation: describe the API in `docs/openapi.yaml` (OpenAPI) and serve a Swagger UI page; when an endpoint changes, update the description together with the code
+- todo: sort the list by rating
+- todo: filter the list by type

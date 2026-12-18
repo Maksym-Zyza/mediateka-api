@@ -10,6 +10,14 @@ A REST API to keep a personal list of books, movies, series and games. There is 
 - Media items: create, read, update, delete.
 - List: newest first, filter by status, pagination.
 
+### Planned
+
+Order and status are in `ROADMAP.md`. Details of behavior are not decided yet.
+
+- API documentation: `docs/openapi.yaml` (OpenAPI) and a Swagger UI page. When an endpoint changes, the description changes in the same task.
+- List: sort by rating.
+- List: filter by type.
+
 ## Business rules
 
 ### Accounts and sessions
@@ -49,7 +57,6 @@ A REST API to keep a personal list of books, movies, series and games. There is 
 
 Do not treat these as decided. Ask the product owner when a task depends on one.
 
-- What is the next task?
 - Should leaving `completed` keep clearing the rating and date? The current behavior stays for now.
 - May a user set `completedAt`, for example for a book read long ago?
 - Will the API be deployed and reachable over a network? This decides how much protection it needs (there is no rate limiting today).
