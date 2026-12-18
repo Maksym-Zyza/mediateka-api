@@ -2,6 +2,7 @@ import cookieParser from "cookie-parser";
 import express from "express";
 import { pinoHttp } from "pino-http";
 import { authRouter } from "./auth/auth.router.ts";
+import { docsRouter } from "./docs/docs.router.ts";
 import { logger } from "./logger.ts";
 import { mediaRouter } from "./media/media.router.ts";
 import { errorHandler } from "./middleware/error-handler.ts";
@@ -26,8 +27,17 @@ app.use(
 app.use(express.json());
 app.use(cookieParser());
 
-app.use("/auth", authRouter);
-app.use("/media", mediaRouter);
+// Mount paths of the API routers. The route test in docs/ reads this table.
+export const apiRouters = {
+  "/auth": authRouter,
+  "/media": mediaRouter,
+};
+
+// Service pages, not part of the API. Always on, no session needed.
+app.use("/docs", docsRouter);
+for (const [path, router] of Object.entries(apiRouters)) {
+  app.use(path, router);
+}
 
 app.use(notFound);
 app.use(errorHandler);
