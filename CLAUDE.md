@@ -6,6 +6,7 @@ REST API for personal media lists. Express 5, Prisma 7 with SQLite, Zod 4, TypeS
 
 - `PRD.md`: product, business rules and open questions. Read it before you change API behavior, validation, access control or the schema, and before you plan a feature.
 - `ROADMAP.md`: planned tasks in priority order. Read it when you choose what to work on next or when you plan a feature.
+- `docs/openapi.yaml`: the API description (OpenAPI 3.0.3), served at `/docs`. When an endpoint changes, change it in the same task. A test fails when routes in code and description differ.
 - `specs/`: one spec per feature. Read the spec of a feature before you plan, build or change it.
 
 ## Reuse these
@@ -46,4 +47,5 @@ Tests are Vitest + Supertest files next to the code (`src/**/*.test.ts`).
 - Every media query filters by `userId`. Another user's item answers 404.
 - Request logs keep only method, URL and status (`src/app.ts`), which keeps cookies and passwords out.
 - `generated/prisma` is generated and gitignored. Change `prisma/schema.prisma`, not the output.
+- A new router goes into `apiRouters` in `src/app.ts`, or the route test does not see it. `/docs` is always on and has no session (`specs/api-docs.md`). `docs/openapi.yaml` is read at start: restart after a change.
 - `npm run db:reset` deletes all data in `dev.db`.
