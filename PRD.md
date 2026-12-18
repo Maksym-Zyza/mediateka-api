@@ -2,7 +2,7 @@
 
 ## Product
 
-A REST API to keep a personal list of books, movies, series and games. There is no frontend: clients use HTTP. Each user is one person who keeps their own list. This is a learning project with fictional data.
+A REST API to keep a personal list of books, movies, series and games. There is no frontend: clients use HTTP. Each user is one person who keeps their own list. This is a learning project with fictional data. The API runs locally only and is not deployed, so it has no rate limiting. Review this before any deployment, including the open `/docs` page (`specs/api-docs.md`).
 
 ## Features
 
@@ -59,5 +59,4 @@ Do not treat these as decided. Ask the product owner when a task depends on one.
 
 - Should leaving `completed` keep clearing the rating and date? The current behavior stays for now.
 - May a user set `completedAt`, for example for a book read long ago?
-- Will the API be deployed and reachable over a network? This decides how much protection it needs (there is no rate limiting today).
 - Are there constraints on changes that the code does not show (API response format, new dependencies, migrations)?
