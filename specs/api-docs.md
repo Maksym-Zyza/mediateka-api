@@ -21,6 +21,8 @@ Done when:
 - `/docs` and `/docs/openapi.yaml` answer without a session.
 - `/docs` is always on. No setting turns it off, in any environment.
 - A user can log in through the API, then use "Try it out" in the Swagger UI page on endpoints that need a session.
+- The "Docs" section of `CLAUDE.md` says that `docs/openapi.yaml` must be updated when an endpoint changes.
+- The description names the demo user from the seed data, and the example for `POST /auth/login` uses it.
 - An automated test fails when a route (method and path) exists in the API but not in the description, or the other way round.
 
 ## Edge cases
