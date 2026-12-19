@@ -133,10 +133,19 @@ paths:
         without a rating come last, and items with the same rating stay
         newest first. The filter applies first, then the sort, then the page.
         Unknown query parameters are ignored. A value that is not allowed
-        for `status`, `sortBy` or `order` answers 400.
+        for `type`, `status`, `sortBy` or `order` answers 400. Only one `type`
+        is accepted: a repeated `type` also answers 400.
       security:
         - sessionCookie: []
       parameters:
+        - name: type
+          in: query
+          description: |
+            Return only items of this type. One value only; an empty value,
+            another letter case, an unknown type or a repeated parameter
+            answers 400.
+          schema:
+            $ref: "#/components/schemas/MediaType"
         - name: status
           in: query
           description: Return only items with this status.

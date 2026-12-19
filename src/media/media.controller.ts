@@ -16,9 +16,16 @@ export async function list(
   res: Response<unknown, QueryLocals>,
 ): Promise<void> {
   const user = getAuthUser(res);
-  const { status, sortBy, order, page, perPage } = res.locals.query;
+  const { type, status, sortBy, order, page, perPage } = res.locals.query;
   res.json(
-    await mediaService.list(user.id, { status, sortBy, order, page, perPage }),
+    await mediaService.list(user.id, {
+      type,
+      status,
+      sortBy,
+      order,
+      page,
+      perPage,
+    }),
   );
 }
 
