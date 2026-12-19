@@ -129,7 +129,11 @@ paths:
       summary: List media items
       description: |
         Returns the items of the current user, newest first.
-        Unknown query parameters are ignored.
+        With `sortBy=rating`, items are ordered by rating instead. Items
+        without a rating come last, and items with the same rating stay
+        newest first. The filter applies first, then the sort, then the page.
+        Unknown query parameters are ignored. A value that is not allowed
+        for `status`, `sortBy` or `order` answers 400.
       security:
         - sessionCookie: []
       parameters:
@@ -138,6 +142,21 @@ paths:
           description: Return only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: sortBy
+          in: query
+          description: Sort by this field. Without it, the list is newest first.
+          schema:
+            type: string
+            enum: [rating]
+        - name: order
+          in: query
+          description: |
+            Sort direction. Used only with `sortBy`; a valid value without
+            `sortBy` is ignored. Default `desc` (highest rating first).
+          schema:
+            type: string
+            enum: [asc, desc]
+            default: desc
         - name: page
           in: query
           description: Page number, starting at 1.
