@@ -16,13 +16,15 @@ Done when:
 - Items without a rating come last, for both `asc` and `desc`.
 - Items with the same rating (and items without a rating) keep the default order: newest first.
 - Without `sortBy`, the list is newest first, as before this feature. The response and all existing behavior stay the same.
-- `order` without `sortBy` is ignored. The list is newest first.
-- A value of `sortBy` or `order` that is not allowed answers 400, in the same error format as an invalid `status`.
+- A valid `order` without `sortBy` is ignored. The list is newest first.
+- A value of `sortBy` or `order` that is not allowed answers 400, in the same error format as an invalid `status`. This holds also when `order` comes without `sortBy`: the value is always checked.
+- The allowed values are lower case only: `rating`, `asc`, `desc`.
+- An empty value (`sortBy=`, `order=`), a value in another letter case (`sortBy=Rating`) and a repeated parameter (`sortBy=rating&sortBy=rating`) are not allowed values. Each answers 400.
 - Sorting works together with the `status` filter and with pagination. The filter applies first, then the whole result is sorted, then the page is taken. Page 2 continues the order of page 1.
 - With `status=planned` or `status=in_progress`, no item has a rating, so the list stays newest first. The answer is not an error.
 - The response format does not change: `items`, `page`, `perPage`, `totalItems`, `totalPages`. No new fields.
 - `docs/openapi.yaml` describes `sortBy` and `order` on `GET /media`, with the allowed values, the default, and the 400 response.
-- Automated tests cover: both orders, items without a rating coming last, the default order without `sortBy`, `order` without `sortBy`, an invalid value, and sorting with `status` and with pagination.
+- Automated tests cover: both orders, items without a rating coming last, the default order without `sortBy`, a valid and an invalid `order` without `sortBy`, an empty value, a value in another letter case, a repeated parameter, and sorting with `status` and with pagination.
 
 ## Edge cases
 
@@ -40,7 +42,9 @@ Done when:
 - Filter by rating.
 - Any change to the response format or to the rules for rating and completion.
 
-## Open questions
+## Decisions
 
-- Does `order=up` without `sortBy` answer 400 (invalid value) or is it ignored (`order` without `sortBy`)? The two rules above give different answers.
-- How are an empty value (`sortBy=`), a value in another letter case (`sortBy=Rating`) and a repeated parameter (`sortBy=rating&sortBy=rating`) handled?
+These were open questions. The product owner decided them.
+
+- An invalid `order` without `sortBy` answers 400. The value is always checked. Only a valid `order` without `sortBy` is ignored. Reason: the client sees a mistake in the request at once.
+- An empty value, a value in another letter case and a repeated parameter answer 400, for both `sortBy` and `order`. Reason: they are not allowed values, as for `status`.
